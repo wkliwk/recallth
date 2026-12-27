@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
+import { clearUserData } from '../utils/sessionData'
 
 const TOKEN_KEY = 'recallth_token'
 const EMAIL_KEY = 'recallth_email'
@@ -32,6 +33,9 @@ export function AuthProvider({ children }) {
   const clearAuth = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY)
     localStorage.removeItem(EMAIL_KEY)
+    // Also drop cached AI/health text and usage metadata (shared-browser privacy)
+    clearUserData(localStorage)
+    clearUserData(sessionStorage)
     setToken(null)
     setEmail(null)
     setIsNewUser(false)
