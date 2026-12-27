@@ -415,6 +415,7 @@ const TRANSLATIONS = {
     goalsAddToCabinet: '+ Cabinet',
     // ── Auth ────────────────────────────────────────────────────────────
     authWelcome: 'Welcome back',
+    authSessionExpired: 'Your session expired. Please sign in again.',
     authGetStarted: 'Get started',
     authSignInSub: 'Sign in to your account',
     authCreateSub: 'Create your free account',
@@ -1173,6 +1174,7 @@ const TRANSLATIONS = {
     goalsAddToCabinet: '+ 補充品',
     // ── Auth ────────────────────────────────────────────────────────────
     authWelcome: '歡迎回來',
+    authSessionExpired: '登入已過期,請重新登入。',
     authGetStarted: '開始使用',
     authSignInSub: '登入您的帳戶',
     authCreateSub: '建立免費帳戶',
@@ -1925,6 +1927,7 @@ const TRANSLATIONS = {
     goalsAddToCabinet: '+ 補充品',
     // ── Auth ────────────────────────────────────────────────────────────
     authWelcome: '歡迎返嚟',
+    authSessionExpired: '登入已過期,請重新登入。',
     authGetStarted: '開始用',
     authSignInSub: '登入你嘅帳戶',
     authCreateSub: '建立免費帳戶',
