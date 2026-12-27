@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import OrangeHeader from '../components/OrangeHeader'
 import Wave from '../components/Wave'
 import LanguageSelector from '../components/LanguageSelector'
+import DeleteAccountSection from '../components/DeleteAccountSection'
+import PrivacyLink from '../components/PrivacyLink'
 import Chip from '../components/Chip'
 import { api } from '../services/api'
 import { useAuth } from '../context/AuthContext'
@@ -1117,6 +1119,16 @@ export default function Profile() {
             <SecuritySection hasPassword={hasPassword} googleLinked={googleLinked} />
           </div>
         )}
+
+        {/* Privacy */}
+        <div className="px-5 mt-6">
+          <PrivacyLink />
+        </div>
+
+        {/* Delete account */}
+        <div className="px-5 mt-6">
+          <DeleteAccountSection />
+        </div>
 
         {/* Logout */}
         <div className="px-5 mt-4 pb-6">

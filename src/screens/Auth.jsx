@@ -1,3 +1,4 @@
+import PrivacyLink from '../components/PrivacyLink'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
 import Wave from '../components/Wave'
@@ -227,6 +228,7 @@ export default function Auth() {
               {isLogin ? t('authSignUp') : t('authLogIn')}
             </button>
           </p>
+          <div className="mt-4"><PrivacyLink /></div>
         </div>
       </div>
     </div>
