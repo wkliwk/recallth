@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 .claude/
 .vercel
+
+# Local env files (keep .env.example tracked)
+.env
+.env.*.local
