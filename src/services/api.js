@@ -1,19 +1,47 @@
+import { createSessionGuard } from '../utils/sessionExpiry'
+import { clearUserData } from '../utils/sessionData'
+
 const BASE_URL = import.meta.env.VITE_API_URL ?? ''
 
+const TOKEN_KEY = 'recallth_token'
+
+const sessionGuard = createSessionGuard({
+  getToken: () => localStorage.getItem(TOKEN_KEY),
+  clearSession: () => {
+    // Same keys as logout (AuthContext.clearAuth)
+    localStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem('recallth_email')
+    clearUserData(localStorage)
+    clearUserData(sessionStorage)
+  },
+  redirect: url => window.location.replace(url),
+  getPathname: () => window.location.pathname,
+})
+
 export async function request(path, options = {}) {
-  const token = localStorage.getItem('recallth_token')
+  const token = localStorage.getItem(TOKEN_KEY)
   const { headers: customHeaders, ...restOptions } = options
-  const res = await fetch(`${BASE_URL}${path}`, {
-    ...restOptions,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...customHeaders,
-    },
-  })
-  const json = await res.json()
-  if (!res.ok) throw new Error(json.error ?? 'Request failed')
-  return json
+  const controller = new AbortController()
+  sessionGuard.track(controller)
+  try {
+    const res = await fetch(`${BASE_URL}${path}`, {
+      signal: controller.signal,
+      ...restOptions,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...customHeaders,
+      },
+    })
+    if (res.status === 401 && sessionGuard.handle401({ path, sentToken: token, source: controller })) {
+      throw new Error('Session expired')
+    }
+    const json = await res.json()
+    if (!res.ok) throw new Error(json.error ?? 'Request failed')
+    return json
+  } finally {
+    sessionGuard.untrack(controller)
+  }
 }
 
 export const api = {

@@ -34,6 +34,7 @@ export default function Auth() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const sessionExpired = searchParams.get('expired') === '1'
   const [loading, setLoading] = useState(false)
 
   const isLogin = mode === 'login'
@@ -202,6 +203,12 @@ export default function Auth() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
+
+            {sessionExpired && !error && (
+              <p role="alert" data-testid="session-expired" className="text-[13px] text-[#C05A28] bg-[#FDE8DE] border border-[#E8C4B0] rounded-[10px] px-4 py-3">
+                {t('authSessionExpired')}
+              </p>
+            )}
 
             {error && (
               <p className="text-[13px] text-[#C05A28] bg-[#FDE8DE] border border-[#E8C4B0] rounded-[10px] px-4 py-3">
