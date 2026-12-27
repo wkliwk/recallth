@@ -34,6 +34,7 @@ export const api = {
         body: JSON.stringify({ idToken }),
       }),
     me: () => request('/auth/me'),
+    deleteAccount: () => request('/auth/account', { method: 'DELETE' }),
     setPassword: (password) =>
       request('/auth/set-password', {
         method: 'POST',
